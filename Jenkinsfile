@@ -1,8 +1,8 @@
 pipeline {
-  agent any
+  agent { label 'built-in' }
 
   environment {
-    IMAGE_NAME = "theshubhamgour/maven-jenkins-demo"
+    IMAGE_NAME = "riyacn/maven-jenkins-demo"
     DOCKERHUB_CREDENTIALS = credentials('DockerHub')
   }
 
@@ -78,7 +78,7 @@ pipeline {
       steps {
         echo "Logging into DockerHub..."
         sh '''
-          echo $DOCKERHUB_CREDENTIALS_PSW | docker login -u $DOCKERHUB_CREDENTIALS_USR --password-stdin
+          echo "$DOCKERHUB_CREDENTIALS_PSW" | docker login -u "$DOCKERHUB_CREDENTIALS_USR" --password-stdin
         '''
       }
     }
